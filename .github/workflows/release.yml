@@ -15,20 +15,15 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            target: x86_64-linux
-            archive: zigrok-${GITHUB_REF_NAME}-x86_64-linux.tar.gz
+            target: x86_64-linux-musl
           - os: ubuntu-latest
-            target: aarch64-linux
-            archive: zigrok-${GITHUB_REF_NAME}-aarch64-linux.tar.gz
+            target: aarch64-linux-musl
           - os: macos-latest
             target: x86_64-macos
-            archive: zigrok-${GITHUB_REF_NAME}-x86_64-macos.tar.gz
           - os: macos-latest
             target: aarch64-macos
-            archive: zigrok-${GITHUB_REF_NAME}-aarch64-macos.tar.gz
           - os: windows-latest
             target: x86_64-windows
-            archive: zigrok-${GITHUB_REF_NAME}-x86_64-windows.zip
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
